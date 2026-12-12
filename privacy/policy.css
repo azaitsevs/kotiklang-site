@@ -1,0 +1,53 @@
+:root {
+    color-scheme: light;
+    --ink: #20352d;
+    --pine: #174e43;
+    --fern: #386352;
+    --rule: #d7ddcd;
+    --paper: #fffdf7;
+    --tint: #e2efe2;
+}
+* { box-sizing: border-box }
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1.07rem/1.63 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+header, main, footer { width: min(45rem, 90%); margin: auto }
+header, footer, .brand { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap }
+header, footer { justify-content: space-between; padding: 1.25rem 0 }
+header { border-bottom: 1px solid var(--rule) }
+.brand { font-size: 1.25rem; font-weight: 750; color: var(--pine) }
+img { width: 3rem; height: 3rem; border-radius: 30%; object-fit: cover }
+a { color: var(--pine); text-underline-offset: .2em; text-decoration-thickness: .075em }
+a:focus-visible { outline: 3px solid #994909; outline-offset: 3px }
+a:hover { text-decoration-thickness: .15em }
+header a { background: var(--tint); padding: .55rem 1rem; border-radius: 2rem; font-weight: 600 }
+h1, h2 { color: var(--pine); text-wrap: balance; line-height: 1.2; margin: 0 0 .65em; letter-spacing: -.025em }
+h1 { font-size: clamp(1.58rem, 6vw, 2.85rem); line-height: 1.13; hyphens: auto }
+h2 { font-size: 1.45rem }
+.meta, header a, footer, nav { font-size: .94rem }
+.meta { margin: 2.2rem 0 .8rem; color: #854b23; font-weight: 650 }
+.lead { font-size: 1.15rem }
+nav { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; margin: 1.5rem 0 }
+section { padding: 1.6rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem }
+#family { background: var(--tint); border-radius: 1.35rem; padding: 1.25rem; margin-bottom: 1.5rem; border: 0 }
+p { margin: .75rem 0 }
+section > :last-child { margin-bottom: 0 }
+ol, ul { padding-inline-start: 1.35rem }
+li { margin-bottom: .6rem }
+li::marker { color: var(--fern); font-weight: bold }
+footer { border-top: 1px solid var(--rule); margin-bottom: 2rem }
+@page { margin: 17mm }
+@media print {
+    body { font: 10.5pt/1.38 sans-serif; color: black }
+    nav, header a, footer a, img { display: none }
+    .meta, header, footer { margin: 0; padding: .3rem 0 }
+    h1 { font-size: 21pt }
+    h2 { font-size: 14pt; break-after: avoid }
+    section, #family { padding: .5rem 0 }
+    li, p { orphans: 3; widows: 3 }
+    a { color: inherit }
+}
