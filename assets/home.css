@@ -36,7 +36,7 @@ button { cursor: pointer; color: inherit; font: inherit; border: 0 }
 :focus-visible { outline: 3px solid #166abc; outline-offset: 5px }
 section { scroll-margin-block-start: 1.5rem }
 .wrap { width: min(1180px, 86%); margin-inline: auto }
-header,nav,.brand,.languages,.level,.actions,.android,.button,.kicker,footer .wrap { display: flex; align-items: center }
+header,nav,.brand,.languages,.level,.actions,.button,.kicker,footer .wrap { display: flex; align-items: center }
 header,footer .wrap { justify-content: space-between }
 header { height: 88px }
 .brand { gap: .65rem; font-size: 1.72rem; font-weight: 1000; letter-spacing: -.055em }
@@ -94,7 +94,6 @@ h1 em { color: var(--orange); font-style: normal; position: relative; white-spac
 h1 em:after { content: ""; position: absolute; inset: auto -.035em -.04em; height: .13em; border-top: .06em solid #f7b348; border-radius: 50%; transform: rotate(-2.2deg) }
 .lead { font-size: clamp(1.1rem,1.51vw,1.4rem); width: min(42%, 455px); font-weight: 650; line-height: 1.45 }
 .actions { margin-top: 2rem; gap: clamp(16px,2vw,32px) }
-.android { gap: .46rem; font-size: 1rem; font-weight: 800; color: #355648 }
 .button { display: inline-flex; gap: 12px; font-size: 1.15rem; line-height: 1.3; font-weight: 900; color: white; background: var(--pine); border-radius: 999px; padding: 1.08rem 1.9rem; box-shadow: 0 4px #093f33; transition: transform .18s, background .18s }
 .button:hover { background: #147862; transform: translateY(-2px) }
 .button:active { transform: translateY(3px); box-shadow: 0 1px #093f33 }
@@ -111,7 +110,7 @@ h2 { font-size: clamp(2rem,3.3vw,3.2rem); line-height: 1.12; font-weight: 950; l
 #hint { font-weight: 700; font-size: 1.02rem; color: #425f52 }
 #hint.bad { color: #9c311f }
 #next { font-size: 1rem; margin-top: .8rem; padding: .68rem 1.35rem }
-#options,.games { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px,1.4vw,24px) }
+#options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px,1.4vw,24px) }
 #options button { position: relative; background: #fffdf7; border-radius: 13%; border: 2px solid #fff; padding: 9%; box-shadow: 0 4px 0 #cadac9; transition: transform .16s; aspect-ratio: 1 }
 #options span:not(.confetti) { position: absolute; bottom: 3%; inset-inline: 0; font-size: clamp(.85rem,1.3vw,1.2rem); font-weight: 850 }
 #options img:has(+ span:not(.confetti)) { height: 75%; transform: translateY(-12%) }
@@ -122,12 +121,9 @@ h2 { font-size: clamp(2rem,3.3vw,3.2rem); line-height: 1.12; font-weight: 950; l
 }
 #options .correct { background: #d0f4ce; border-color: #278253; box-shadow: 0 4px #278253 }
 #options .wrong { background: #ffe6dd; border-color: #ce4c35; box-shadow: 0 4px #ce4c35 }
-#app,#faq { padding: clamp(55px,6.7vw,105px) 0 }
-#app>p { margin-top: 12px }
-.games { margin-top: 32px; gap: 3% }
-.games img { width: 100%; height: auto; display: block; border-radius: 22px }
+#faq { padding: clamp(55px,6.7vw,105px) 0 }
 h3 { font-size: clamp(1.35rem,1.8vw,1.68rem); margin: .66em 0 .22em; font-weight: 900; letter-spacing: -.03em }
-.games p, details p { font-size: 1.06rem }
+details p { font-size: 1.06rem }
 #faq { display: grid; grid-template-columns: 38% 1fr; border-top: 1px solid var(--line); gap: 4% }
 details { border-bottom: 1px solid var(--line); padding: 1.2rem 0 }
 details:first-child { padding-top: .55rem }
@@ -150,11 +146,9 @@ footer a:not(.brand) { text-decoration: underline; text-underline-offset: .25em 
   .lead { width: 42% }
   .actions { gap: 14px }
   .button { font-size: 1rem; padding: 1rem 1.35rem }
-  .android { font-size: .9rem }
   nav { margin-right: 0 }
 }
 @media(min-width:781px) and (max-width:900px) {
-  .android { background: var(--paper); padding: 4px 8px; border-radius: 12px }
   .actions { gap: 5px }
 }
 @media(max-width: 780px) {
@@ -190,13 +184,11 @@ footer a:not(.brand) { text-decoration: underline; text-underline-offset: .25em 
   #next { grid-row: 5; margin-top: 21px }
   #options { gap: 3%; max-width: 450px; width: 100%; margin: auto }
   #options button { padding: 6%; border-radius: 16px }
-  .games,#faq { grid-template-columns: 1fr; gap: 28px }
-  .games { max-width: 510px; margin-inline: auto }
+  #faq { grid-template-columns: 1fr; gap: 28px }
   footer .wrap { flex-direction: column; text-align: center }
 }
 @media(max-width: 380px) {
   .actions { gap: 10px }
-  .android { font-size: .8rem; gap: 4px }
   .actions .button { padding: .9rem 1rem; gap: 7px }
   #hint { font-size: .91rem }
 }
@@ -248,8 +240,6 @@ footer a:not(.brand) { text-decoration: underline; text-underline-offset: .25em 
 #options .wrong { background:#ffe6dd; box-shadow:0 5px #ce4c35 }
 #options img { transition:transform .28s cubic-bezier(.2,.8,.24,1.4) }
 #options button:enabled:hover img { transform:scale(1.09) rotate(-5deg) }
-#play { padding-top:clamp(35px,3vw,60px) }
-#app { padding-top:clamp(85px,8vw,130px) }
 @media(max-width:780px) {
   .game { grid-template-columns:1fr; gap:0; background:#fffefa; padding:34px 5% 22px }
   .spiral { top:0; height:80%; left:50%; bottom:auto; transform:translate(-50%,-50%) rotate(90deg) }
@@ -278,8 +268,7 @@ footer a:not(.brand) { text-decoration: underline; text-underline-offset: .25em 
 .night .mountains { filter:grayscale(1) brightness(.46) sepia(1) hue-rotate(177deg) saturate(2) }
 .night .buddy { filter:drop-shadow(0 0 24px #ffca612e) }
 .night .mascot { filter:saturate(.9) }
-.night .languages,.night footer,.night .android { background:#223455 }
-.night .android { color:#d5e5fb; background:transparent }
+.night .languages,.night footer { background:#223455 }
 .night .languages a[aria-current] { color:#173855; background:#fff3bf }
 .night .flight { color:#bee7e5 }
 .night .button { color:#113735; background:#8ff0ca; box-shadow:0 4px #348678 }
@@ -304,18 +293,7 @@ footer a:not(.brand) { text-decoration: underline; text-underline-offset: .25em 
 @keyframes glitter { to { opacity:.55 } }
 @keyframes pop { 45% { transform:translateY(-9%) rotate(-7deg) scale(1.1) } }
 
-/* The cover is also the control for its playable preview. */
-.cartridge { position:relative; background:none; padding:0; width:100%; text-align:left }
-.cartridge img { transition:transform .26s,box-shadow .26s; box-shadow:0 6px #d6c6a9; border:4px solid #fffdf6 }
-.cartridge svg {
-  position:absolute; top:10px; right:10px; width:42px; height:42px; padding:12px;
-  color:#144a3a; background:#fffdf1; border-radius:50%; box-shadow:0 3px 4px #14314a40
-}
-.cartridge:hover img,.cartridge[aria-expanded=true] img {
-  transform:translateY(-4px) rotate(-1.5deg); box-shadow:0 8px var(--pine)
-}
-.cartridge[aria-expanded=true] svg { color:white; background:var(--pine) }
-.game-name { display:block; font-size:clamp(1.25rem,1.8vw,1.68rem); margin:.85em 0 .3em; font-weight:900; letter-spacing:-.03em }
+/* Playable previews opened from the trail map. */
 #stage { margin-top:2rem; background:#e2efe2; border-radius:28px; padding:12px; scroll-margin-top:12px; color:#164237; outline:none }
 .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:3px 1.2% 14px }
 .bar h3 { margin:0; font-size:1.16rem }
@@ -363,13 +341,10 @@ footer a:not(.brand) { text-decoration: underline; text-underline-offset: .25em 
   #board.space { padding-inline:6px }
   #stage { padding:8px }
 }
-@media(min-width:781px) and (max-width:980px) {
-  .games { gap:2% }
-  .game-name { font-size:1.12rem }
-}
+
 .night #stage { background:#314364 }
 .night #mode { color:#fff }
-@media(prefers-reduced-motion:reduce) { .cartridge:hover img,#options button:enabled:hover img { transform:none } }
+@media(prefers-reduced-motion:reduce) { #options button:enabled:hover img { transform:none } }
 .confetti, .night #options .confetti { position:absolute; top:45%; left:45%; pointer-events:none; font-size:1.55rem; line-height:1; color:#f8ad14; text-shadow:0 0 2px #fff; z-index:2 }
 .confetti:nth-child(odd),.night #options .confetti:nth-child(odd) { color:#f9804a; font-size:1rem }
 @media(prefers-reduced-motion:no-preference) {

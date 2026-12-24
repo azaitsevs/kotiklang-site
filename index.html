@@ -9,16 +9,22 @@
   <title>KotikLang · Словацкий с котиком</title>
   <meta name="description" content="Попробуй мини-игру со словацкими словами. В KotikLang для Android тебя ждут истории, грамматика и свой словарь. Занимайся офлайн без регистрации.">
   <link rel="canonical" href="https://azaitsevs.github.io/kotiklang-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://azaitsevs.github.io/kotiklang-site/">
   <meta property="og:title" content="KotikLang · Словацкий с котиком">
+  <meta property="og:description" content="Четыре мини-игры со словацкими словами прямо в браузере. Собери открытку из Татр.">
   <meta property="og:image" content="https://azaitsevs.github.io/kotiklang-site/assets/country_facts_landscape.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/webp" href="assets/brand.webp">
-  <link rel="stylesheet" href="assets/home.css?v=tatry-2">
+  <link rel="stylesheet" href="assets/home.css?v=journey">
   <script>
     if (location.hash === '#english' || new URLSearchParams(location.search).get('lang') === 'en') document.documentElement.lang = 'en'
   </script>
-  <script src="assets/home.js?v=tatry" defer></script>
-  <script src="assets/scene.js" defer></script>
-  <script src="assets/arcade.js" defer></script>
+  <link rel="stylesheet" href="assets/journey.css?v=journey">
+  <script src="assets/home.js?v=journey" defer></script>
+  <script src="assets/scene.js?v=journey" defer></script>
+  <script src="assets/arcade.js?v=journey" defer></script>
+  <script src="assets/journey.js?v=journey" defer></script>
   <noscript><style>.interactive, .languages, .cartridge svg { display:none !important } .cartridge,.talk {pointer-events:none}</style></noscript>
 </head>
 <body id="top">
@@ -26,8 +32,8 @@
   <header class="wrap">
     <a class="brand" href="#top"><span class="mark"><img src="assets/brand.webp" width="46" height="46" alt="" onerror="this.hidden=true"></span>KotikLang</a>
     <nav>
-      <a class="interactive" href="#play"><span class="ru">Мини-игра</span><span class="en">Play a game</span></a>
-      <a href="#app"><span class="ru">Игры</span><span class="en">More games</span></a>
+      <a class="interactive" href="#app"><span class="ru">Маршрут</span><span class="en">Trail map</span></a>
+      <a class="interactive" href="#play"><span class="ru">Играть</span><span class="en">Play</span></a>
       <a href="#faq"><span class="ru">Вопросы</span><span class="en">FAQ</span></a>
     </nav>
     <div class="tools">
@@ -45,6 +51,24 @@
         <div class="stars"></div>
         <div class="clouds"></div>
         <div class="mountains"></div>
+        <svg class="balloon" viewBox="0 0 122 165" aria-hidden="true">
+        <defs>
+          <linearGradient id="silk" x1="0" x2=".28" y2="1">
+            <stop stop-color="#ffac46"/><stop offset=".46" stop-color="#ff6842"/><stop offset="1" stop-color="#bf3929"/>
+          </linearGradient>
+          <linearGradient id="fabric" x1="0" x2="0.5" y2="1">
+            <stop stop-color="#fffef3"/><stop offset=".66" stop-color="#fff1bc"/><stop offset="1" stop-color="#ed984c"/>
+          </linearGradient>
+        </defs>
+        <path d="M37 99L51 137H70L84 99M53 109L58 137H63L68 109" stroke="#57322c" stroke-width="2.1" fill="none"/>
+        <path fill="url(#silk)" d="M47 117C18 83 7 76 7 49C7-10 115-10 115 49C115 76 103 85 75 117Z"/>
+        <path fill="url(#fabric)" d="M52 117C7 43 23 10 54 5C33 38 44 77 57 117ZM65 117C74 85 91 40 68 5C103 14 112 56 70 117Z"/>
+        <path d="M12 69Q61 91 110 69L102 83Q61 99 20 83Z" fill="#9b3925" opacity=".22"/>
+        <path d="M46 116H76L73 124H49Z" fill="#82391c"/>
+        <path d="M47 134H75L71 152Q61 157 51 152Z" fill="#91522b"/><path d="M48 137H74M54 144H68" stroke="#e9963f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M17 37Q21 24 31 19M55 16Q51 26 52 35" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+        <div class="wildflowers"></div>
       </div>
       <div class="scene">
         <div class="buddy">
@@ -54,7 +78,7 @@
             <svg class="mascot" viewBox="0 0 540 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <linearGradient id="fur" x2=".28" y2="1">
-      <stop stop-color="#ffe89a"/><stop offset=".34" stop-color="#ffb63e"/><stop offset=".83" stop-color="#f78122"/><stop offset="1" stop-color="#db551b"/>
+      <stop stop-color="#ffe99e"/><stop offset=".25" stop-color="#ffc358"/><stop offset=".66" stop-color="#ff9a2c"/><stop offset="1" stop-color="#e55716"/>
     </linearGradient>
     <linearGradient id="inner" x2=".5" y2="1">
       <stop stop-color="#b83d25"/><stop offset=".5" stop-color="#fb8370"/><stop offset="1" stop-color="#ffcb8c"/>
@@ -71,6 +95,10 @@
     <linearGradient id="iris" x2=".1" y2="1">
       <stop stop-color="#142228"/><stop offset=".52" stop-color="#55401d"/><stop offset="1" stop-color="#f8a627"/>
     </linearGradient>
+    <radialGradient id="cheek"><stop stop-color="#f86e41" stop-opacity=".85"/><stop offset="1" stop-color="#ff7b51" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gold">
+      <stop stop-color="#fff5a6"/><stop offset=".7" stop-color="#ffe270"/><stop offset="1" stop-color="#ff9740"/>
+    </radialGradient>
     <g id="ear">
       <path d="M75 186Q48 107 65 34Q70 12 93 19Q155 40 192 99" fill="url(#fur)" stroke="#ce631f" stroke-width="4"/>
       <path d="M90 154Q66 93 81 42Q111 46 165 103Z" fill="url(#inner)"/>
@@ -104,7 +132,7 @@
       <path d="M82 337Q211 334 269 385M85 344Q192 343 245 376" fill="none" stroke="#d69449" stroke-width="2"/>
       <path d="M270 388Q165 338 60 345L85 468Q184 461 270 492" fill="url(#cover)" stroke="#113731" stroke-width="6"/>
       <path d="M252 393Q155 352 72 355L94 457Q176 451 252 477Z" fill="none" stroke="#ffc85e" stroke-width="2"/>
-      <path d="M114 355L133 444L142 430L158 446L139 357Z" fill="#f8673d"/>
+      <path d="M114 355L133 444L142 430L158 446L139 357Z" fill="#f8673d" opacity="var(--ribbon,1)"/>
     </g>
     <g id="paw">
       <path d="M122 346C122 291 215 295 214 355C214 389 193 390 184 384Q169 396 153 383Q122 388 122 346" fill="url(#fur)" stroke="#a7491d" stroke-width="3"/>
@@ -123,7 +151,8 @@
       <path d="M268 65Q271 90 255 103L270 144Q303 97 288 55Z" fill="#de621b"/>
       <use href="#tabby"/><use href="#tabby" transform="translate(540) scale(-1 1)"/>
       <path d="M65 241C134 237 184 279 230 236Q271 200 310 236C356 279 406 237 475 241L453 254L466 262L435 274L444 279Q267 388 96 279L105 274L74 262L87 254Z" fill="url(#cream)"/>
-      <g fill="#f2734c" opacity=".7"><ellipse cx="123" cy="236" rx="29" ry="14"/><ellipse cx="417" cy="236" rx="29" ry="14"/></g>
+      <g fill="url(#cheek)"><ellipse cx="119" cy="231" rx="44" ry="25"/><ellipse cx="421" cy="231" rx="44" ry="25"/></g>
+      <path d="M96 231l5-8m6 11 6-10m7 11 5-9m292 6 5-8m6 10 6-10m7 11 5-9" stroke="#ffe0a6" stroke-width="3"/>
       <g class="eyes"><use href="#eye" x="182" y="196"/><use href="#eye" x="358" y="196"/></g>
       <path class="smile" d="M236 265Q272 255 305 265Q271 344 236 265" fill="#602322"/>
       <path d="M249 284Q271 271 292 284Q270 310 249 284" fill="#fc7869"/>
@@ -133,7 +162,7 @@
       <path d="M256 232Q266 228 273 231" stroke="#ff9587" stroke-width="5" fill="none"/>
       <use href="#whiskers"/><use href="#whiskers" transform="translate(540) scale(-1 1)"/>
     </g>
-    <use href="#bookSide"/><use href="#bookSide" transform="translate(540) scale(-1 1)"/>
+    <use href="#bookSide"/><use href="#bookSide" transform="translate(540) scale(-1 1)" style="--ribbon:0"/>
     <path d="M254 388Q269 383 286 388V488Q270 499 254 488Z" fill="#194e46" stroke="#103833" stroke-width="3"/>
     <path d="M256 400H284M256 411H284M256 470H284M256 479H284" stroke="#d0a455" stroke-width="4"/>
     <g transform="translate(363 425) rotate(-8)">
@@ -141,6 +170,7 @@
       <path d="M0-21V13M-11-13H11M-16-3H16" fill="none" stroke="#fff" stroke-width="6"/>
       <path d="M-21 11Q-16 5-10 10Q0-3 10 10Q16 5 21 11Q13 24 0 29Q-13 24-21 11" fill="#4266ad"/>
     </g>
+    <path d="M194 392Q198 420 224 422Q197 425 194 452Q190 425 164 422Q190 419 194 392M226 385Q227 396 238 397Q227 399 226 411Q224 399 213 397Q224 396 226 385" fill="url(#gold)"/>
     <use href="#paw" transform="translate(-52 0) rotate(5 160 349)"/>
     <use href="#paw" transform="translate(592 0) scale(-1 1) rotate(5 160 349)"/>
   </g>
@@ -163,18 +193,86 @@
             <path fill="#da3442" stroke="white" d="M8 7h12q1 12-6 14Q7 19 8 7Z"/><path stroke="white" stroke-width="1.45" d="M14 8.5v9m-2.5-7h5m-6 3h7"/>
             <path fill="#174891" d="M9.9 17.6q1-2.4 2.4-.8 1.7-3.7 3.4 0 1.5-1.6 2.4.8Q16.7 20 14 20.6 11.6 20 9.9 17.6"/>
           </svg>
-          <span class="ru">Уровни A1–B2</span><span class="en">Levels A1–B2</span>
+          <span>A1–B2</span><i></i><span>Android</span>
         </div>
         <h1><span class="ru">Словацкий<br>с <em>котиком</em></span><span class="en">Slovak<br>with <em>Kitty</em></span></h1>
-        <p class="lead ru">Учи слова, читай истории и разбирайся в&nbsp;грамматике через короткие игры. Даже без интернета.</p>
-        <p class="lead en">Learn words, read stories and get a feel for grammar through short games. Even when you’re offline.</p>
+        <p class="lead ru">Изучай словацкий в играх и историях. Пройди маршрут по Татрам и собери открытку с&nbsp;котиком.</p>
+        <p class="lead en">Learn Slovak through games and stories. Follow the trail through the Tatras and collect a postcard with Kitty.</p>
         <div class="actions">
           <a class="button interactive" href="#play"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 0 7 2L18 9Q20 10 18 11L7 18Q4 20 4 17Z"/></svg><span class="ru">Сыграть сейчас</span><span class="en">Play now</span></a>
-          <span class="android"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0H1Z"/><path d="M4 4 7 9M20 4l-3 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><g fill="white"><circle cx="7" cy="14" r="1.2"/><circle cx="17" cy="14" r="1.2"/></g></svg><span class="ru">Для Android</span><span class="en">For Android</span></span>
+          <a class="map-link interactive" href="#app">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></svg>
+            <span class="ru">Карта игр</span><span class="en">Game map</span>
+          </a>
         </div>
       </div>
     </section>
-    <section class="wrap interactive" id="play" aria-labelledby="question">
+    <section class="wrap interactive" id="app" aria-labelledby="route-name">
+      <div class="trip-heading">
+        <div>
+          <h2 id="route-name"><span class="ru">Путешествие по Татрам</span><span class="en">A trip through the Tatras</span></h2>
+          <p class="ru">Сыграй на четырёх остановках и собери открытку. Начни с любой!</p>
+          <p class="en">Play at all four stops to collect a postcard. Start anywhere!</p>
+        </div>
+        <a class="progress" href="#postcard">
+          <svg width="26" height="23" viewBox="0 0 26 23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 4H24V20H2Z M2 4L13 13L24 4 M2 20L10 11 M24 20L16 11"/></svg>
+          <span class="ru">Открытка</span><span class="en">Postcard</span>
+          <b data-count>0 / 4</b>
+        </a>
+      </div>
+      <div class="atlas">
+        <div class="trail">
+          <svg class="compass" viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true">
+  <circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="33" stroke-width="3" stroke-dasharray="1 4"/>
+  <path d="M50 0L56 44L99 50L56 56L50 99L44 56L1 50L44 44Z" fill="#fff5c7"/>
+  <path d="M50 50V0L44 44ZM50 50H0L44 56ZM50 50V99L56 56ZM50 50H99L56 44Z" fill="currentColor"/>
+  <circle cx="50" cy="50" r="5" fill="#fff6da"/>
+</svg>
+          <svg class="route-line" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M96 128C146 254 204 208 266 98S442 16 475 144S612 187 697 84" stroke="#fff2cd" stroke-width="12" fill="none"/>
+            <path d="M96 128C146 254 204 208 266 98S442 16 475 144S612 187 697 84" stroke="#b86039" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round" fill="none"/>
+          </svg>
+          <button type="button" class="stop" data-game="pictures" aria-controls="play" aria-pressed="true">
+            <span class="badge"><img src="assets/word_apple_cutout.png" alt=""><b>1</b></span>
+            <span class="game-name"><span class="ru">Картинки</span><span class="en">Pictures</span></span>
+          </button>
+          <button type="button" class="stop cartridge" data-game="story" aria-expanded="false" aria-controls="stage">
+            <span class="badge"><img src="assets/arcade_cover_interactive_stories.webp" alt=""><b>2</b></span>
+            <span class="game-name"><span class="ru">История</span><span class="en">Story</span></span>
+          </button>
+          <button type="button" class="stop cartridge" data-game="pairs" aria-expanded="false" aria-controls="stage">
+            <span class="badge"><img src="assets/arcade_cover_match_madness.webp" alt=""><b>3</b></span>
+            <span class="game-name"><span class="ru">Пары</span><span class="en">Pairs</span></span>
+          </button>
+          <button type="button" class="stop cartridge" data-game="space" aria-expanded="false" aria-controls="stage">
+            <span class="badge"><img src="assets/word_war_ship_blue.png" alt=""><b>4</b></span>
+            <span class="game-name">Word War</span>
+          </button>
+        </div>
+        <div id="postcard">
+          <button type="button" class="post" aria-pressed="false" aria-label="Перевернуть открытку">
+            <span class="post-inner">
+              <span class="front">
+                <span class="picture">
+                  <img src="assets/country_facts_landscape.webp" alt="" width="840" height="420">
+                  <i data-piece="pictures">1</i><i data-piece="story">2</i><i data-piece="pairs">3</i><i data-piece="space">4</i>
+                </span>
+                <span class="caption"><strong>Tatry</strong><span class="ru">Перевернуть ↻</span><span class="en">Flip over ↻</span></span>
+              </span>
+              <span class="back">
+                <span lang="sk">Ahoj!</span>
+                <span class="ru">Четыре игры, одна открытка. Привет из Татр!</span>
+                <span class="en">Four games, one postcard. Hello from the Tatras!</span>
+                <strong>KotikLang</strong>
+              </span>
+            </span>
+          </button>
+          <a id="souvenir" download="KotikLang-Tatry.webp" href="assets/country_facts_landscape.webp" hidden><span class="ru">Скачать открытку ↓</span><span class="en">Save postcard ↓</span></a>
+        </div>
+      </div>
+    </section>
+    <div id="play" class="interactive">
+    <section class="wrap interactive" id="quiz" aria-labelledby="question">
       <div class="game">
         <div class="spiral" aria-hidden="true"></div>
         <div class="prompt">
@@ -186,39 +284,7 @@
         <div id="options"></div>
       </div>
     </section>
-    <section id="app" class="wrap">
-      <h2><span class="ru">Играй дальше</span><span class="en">Keep playing</span></h2>
-      <p class="ru">Попробуй три игры из KotikLang. В приложении можно добавлять слова из историй в свой словарь.</p>
-      <p class="en">Try three games from KotikLang. In the app you can also save words from stories to your dictionary.</p>
-      <div class="games">
-        <article>
-          <button type="button" class="cartridge" aria-controls="stage" aria-expanded="false" data-game="story">
-            <img loading="lazy" src="assets/arcade_cover_interactive_stories.webp" width="640" height="320" alt="">
-            <span class="game-name"><span class="ru">Языковые истории</span><span class="en">Interactive stories</span></span>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 0 7 2L18 9Q20 10 18 11L7 18Q4 20 4 17Z"/></svg>
-          </button>
-          <p class="ru">Читай по-словацки и выбирай, как поступят герои. От твоих решений зависит финал.</p>
-          <p class="en">Read in Slovak and decide what the characters do next. Your choices shape the ending.</p>
-        </article>
-        <article>
-          <button type="button" class="cartridge" aria-controls="stage" aria-expanded="false" data-game="pairs">
-            <img loading="lazy" src="assets/arcade_cover_match_madness.webp" width="640" height="320" alt="">
-            <span class="game-name"><span class="ru">Скоростные пары</span><span class="en">Speed pairs</span></span>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 0 7 2L18 9Q20 10 18 11L7 18Q4 20 4 17Z"/></svg>
-          </button>
-          <p class="ru">Собери три пары с первой попытки. В приложении можно усложнить задачу и включить таймер.</p>
-          <p class="en">Match all three words to their translations on your first try. In the app you can also race the clock.</p>
-        </article>
-        <article>
-          <button type="button" class="cartridge" aria-controls="stage" aria-expanded="false" data-game="space">
-            <img loading="lazy" src="assets/arcade_cover_word_war.webp" width="640" height="320" alt="">
-            <span class="game-name"><span>Word War</span></span>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 0 7 2L18 9Q20 10 18 11L7 18Q4 20 4 17Z"/></svg>
-          </button>
-          <p class="ru">Нажми на тарелку с верным переводом, чтобы выстрелить. У тебя три жизни на три волны.</p>
-          <p class="en">Tap the saucer carrying the right translation to fire. You have three lives to clear three waves.</p>
-        </article>
-      </div>
+    <div class="wrap interactive" id="arcade">
       <section id="stage" tabindex="-1" hidden>
         <div class="bar">
           <h3 id="mode"></h3>
@@ -226,10 +292,23 @@
         </div>
         <div id="board"></div>
       </section>
-    </section>
+    </div>
+    <div id="prize" class="wrap" hidden>
+      <div class="stamp-status" aria-live="polite"></div>
+      <div class="mini-post" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <button id="onward" type="button" class="button"></button>
+    </div>
+    </div>
     <section class="wrap" id="faq">
-      <h2><span class="ru">Частые вопросы</span><span class="en">Common questions</span></h2>
+      <div class="faq-title"><h2><span class="ru">Частые вопросы</span><span class="en">Common questions</span></h2>
+        <div class="letter"><img src="assets/reader.webp" width="130" height="130" alt="" loading="lazy"><span aria-hidden="true">KOTIKLANG <br>✦<br> SLOVENSKO</span></div>
+      </div>
       <div>
+        <details>
+          <summary><span class="ru">Как собрать открытку?</span><span class="en">How do I collect the postcard?</span></summary>
+          <p class="ru">Закончи игру с картинками, выбери концовку истории, собери три пары и пройди три волны Word War. На карте можно выбирать любой порядок. Скачай открытку до закрытия или обновления страницы. Веб-игры не меняют прогресс в приложении.</p>
+          <p class="en">Finish the picture quiz, choose a story ending, match three pairs and clear three waves of Word War. Play in any order. Download the postcard before closing or reloading this page. The web games don’t change your app progress.</p>
+        </details>
         <details>
           <summary><span class="ru">Где можно играть?</span><span class="en">Where can I play?</span></summary>
           <p class="ru">На этой странице есть четыре короткие игры для браузера. Полная игра рассчитана на смартфоны с Android 8 и новее.</p>

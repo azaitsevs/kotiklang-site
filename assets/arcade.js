@@ -6,6 +6,8 @@
   const board = document.querySelector('#board')
   const mode = document.querySelector('#mode')
   const covers = document.querySelectorAll('.cartridge')
+  const pictures = document.querySelector('[data-game=pictures]')
+  const quiz = document.querySelector('#quiz')
   const closeButton = document.querySelector('#close-game')
   let active = null
   let state
@@ -171,22 +173,38 @@
     if (game === 'story') showStory()
     if (game === 'pairs') showPairs()
     if (game === 'space') showSpace()
+    const complete = (game === 'space' && state.wave === words.length) ||
+      (game === 'pairs' && state.matched.size === words.length) ||
+      (game === 'story' && state.page > 0)
+    document.dispatchEvent(new CustomEvent('game-progress', {detail:{ game, complete }}))
     if (focus) stage.focus({preventScroll:true})
   }
-  function closeStage() {
+  function closeStage(returnToMap = true) {
     clearTimeout(state?.timer)
     stage.hidden = true
+    quiz.hidden = false
+    pictures.setAttribute('aria-pressed','true')
     board.replaceChildren()
-    active.setAttribute('aria-expanded','false')
-    active.focus({preventScroll:true})
-    active.scrollIntoView({block:'nearest'})
+    active?.setAttribute('aria-expanded','false')
+    if (returnToMap) {
+      active.focus({preventScroll:true})
+      document.querySelector('.atlas').scrollIntoView({block:'center'})
+    }
     active = null
+    document.dispatchEvent(new CustomEvent('game-progress', {detail:{ game:'pictures', complete:finished }}))
   }
+  pictures.addEventListener('click', () => {
+    closeStage(false)
+    question.focus({preventScroll:true})
+    quiz.scrollIntoView({block:'center'})
+  })
   for (const cover of covers) {
     cover.addEventListener('click', () => {
       if (cover === active) return closeStage()
       active?.setAttribute('aria-expanded','false')
       active = cover
+      quiz.hidden = true
+      pictures.setAttribute('aria-pressed','false')
       cover.setAttribute('aria-expanded','true')
       stage.hidden = false
       start()

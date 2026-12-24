@@ -97,6 +97,7 @@ next.addEventListener('click', () => {
   }
   if (!finished) choices = shuffled(words)
   render()
+  document.dispatchEvent(new CustomEvent('game-progress', {detail:{ game:'pictures', complete:finished }}))
   if (finished) next.focus({ preventScroll: true })
   else question.focus({ preventScroll: true })
 })

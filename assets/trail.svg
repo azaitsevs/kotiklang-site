@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" preserveAspectRatio="none">
+ <defs>
+   <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#477c63" stroke-opacity=".15"/></pattern>
+   <g id="tree"><path d="M0-15L-7-2H-4L-10 8H10L4-2H7Z" fill="#6ba47a"/><path d="M0-15L-7-2H-4L-10 8H0Z" fill="#40816b"/><path d="M0 7V11" stroke="#5b7256" stroke-width="2"/></g>
+   <g id="trees">
+     <use href="#tree" x="14" y="-15"/>
+     <use href="#tree" x="-4"/><use href="#tree" x="25" y="6"/>
+     <use href="#tree" transform="translate(-18 5) scale(.73)"/>
+   </g>
+   <g id="peak"><path d="M0 2L22-35L48 2" fill="#83a590"/><path d="M22-35L20 2H48Z" fill="#629081"/>
+    <path d="M11-16L22-35L37-14L26-20L21-14L19-21Z" fill="#fffbed"/></g>
+   <path id="line" d="M-50 47Q28 9 61 47C103 102 168 33 170 110S221 188 269 180S308 250 260 296" fill="none" stroke="#628c6e" stroke-width="1.5"/>
+   <g id="lines" opacity=".28"><use href="#line"/><use href="#line" x="9" y="-8"/><use href="#line" x="18" y="-16"/><use href="#line" x="30" y="-24"/><use href="#line" x="45" y="-32"/></g>
+ </defs>
+ <rect width="840" height="290" fill="#f3e7c7"/>
+ <path fill="#d9e3ad" d="M-10 63C58 33 94 102 133 80S177 104 154 148S188 231 130 271L79 290H0ZM415-2Q392 39 520 45T632 105Q679 187 866 104V-10ZM340 295Q390 217 454 242T610 254T740 279V309Z"/>
+ <path fill="#b9d1a2" d="M0 119Q108 59 74 145T118 231Q108 249 0 255ZM492 0C558 44 608-12 623 62S742 99 879 52V0Z"/>
+ <path fill="#88c4c6" stroke="#fcf1d2" stroke-width="4" d="M278 306Q346 266 345 227C328 163 419 157 423 184S356 207 362 250Q361 288 339 302ZM866 121Q756 132 791 188T788 251Q744 300 647 282L599 320H876Z"/>
+ <use href="#lines"/><use href="#lines" transform="translate(845 277) rotate(180)"/>
+ <rect width="840" height="290" fill="url(#grid)"/>
+ <g opacity=".79">
+  <use href="#trees" transform="translate(45 87) scale(.92)"/>
+  <use href="#trees" transform="translate(96 61) scale(.81)"/>
+  <use href="#trees" transform="translate(600 48) scale(.95)"/>
+  <use href="#trees" transform="translate(751 220) scale(.93)"/>
+  <use href="#trees" transform="translate(412 262) scale(.84)"/>
+  <use href="#trees" transform="translate(26 251) scale(.84)"/>
+  <use href="#peak" transform="translate(497 68) scale(1.24)"/>
+  <use href="#peak" transform="translate(471 72) scale(.82)"/>
+  <use href="#peak" transform="translate(580 279) scale(1.4)"/>
+  <use href="#peak" transform="translate(625 279) scale(.85)"/>
+  <use href="#peak" transform="translate(94 48) scale(.68)"/>
+ </g>
+</svg>

@@ -1,0 +1,229 @@
+/* A sunny trailhead, with the same landmarks at night. */
+:root:not(.night) { --paper:#fffbef; --orange:#da551d }
+:root { --map-ink:#214d3d }
+header.wrap { height:92px }
+.brand { font-size:1.85rem; gap:.68rem }
+.brand .mark { box-shadow:0 2px 0 #ffffffc4 inset,0 3px 8px #2c66641f,0 0 0 2px #fff }
+nav { margin-right:1%; font-weight:850 }
+nav a { position:relative }
+nav a::after { content:""; position:absolute; inset:auto 0 -3px; height:3px; border-radius:50%; background:currentColor; transform:scaleX(0) rotate(-2deg); transition:transform .2s }
+nav a:hover::after { transform:scaleX(.95) rotate(-2deg) }
+.sky,.hero { background:linear-gradient(90deg,#fff8df 0%,#fffbea 28%,#cfedee 61%,#8cd4f0 100%) }
+.hero .wrap { padding-block:clamp(54px,5.1vw,80px) clamp(165px,13.2vw,225px) }
+.hero::after { height:clamp(44px,4vw,82px); clip-path:ellipse(55% 93% at 50% 105%); width:106%; left:-3% }
+.land { overflow:hidden }
+.land::before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 86% 54%,#fff8c7b5,transparent 58%) }
+.night .land::before { background:radial-gradient(ellipse at 80% 47%,#8665d659,transparent 55%) }
+.wildflowers { position:absolute; bottom:0; left:0; width:100%; aspect-ratio:1600/260; background:url(wildflowers.svg) center bottom / cover no-repeat }
+.mountains { bottom:7px; mask-image:radial-gradient(ellipse 66% 120% at 19% 10%,transparent 42%,#0001 51%,#000 73%) }
+.night .wildflowers { filter:brightness(.72) hue-rotate(90deg) saturate(.65) }
+.night .land::after {
+  content:""; position:absolute; bottom:14%; left:4%; width:4px; height:4px; border-radius:50%;
+  background:#fffec7; color:#ffe19c; pointer-events:none; filter:drop-shadow(0 0 5px #ffdb5b);
+  box-shadow:2vw 2vh 0 1px,6vw -5vh,16vw 4vh,24vw -1vh,28vw 4vh 0 1px,37vw -6vh,
+    45vw -2vh 0 1px,50vw 3vh,81vw 1vh 0 1px,86vw -3vh,89vw 4vh,91vw -7vh;
+}
+.night .clouds { right:5%;top:6% }
+.night .stars { mask-image:radial-gradient(ellipse 44% 34% at 23% 40%,transparent 16%,black 109%) }
+.mascot { filter:drop-shadow(0 3px 0 #ad632237) }
+.buddy { bottom:14%; right:1.3%; width:min(45%,530px) }
+.buddy::before { background:#234f3482 }
+.bubble { padding:.76em 2.85em .76em 1.2em; box-shadow:0 5px #eadcbe,0 12px 19px #3a46271a; transform:translate(-45%,-52%) rotate(-7deg); font-weight:800 }
+.bubble svg { right:.75em }
+.bubble strong { font-size:1.7em }
+.talk:hover .bubble { transform:translate(-45%,-54%) rotate(-3deg) }
+.spark { text-shadow:-2px 2px #fff9da,0 0 16px #ffbf50 }
+.balloon { position:absolute; width:clamp(56px,6.8vw,130px); right:3.4%; top:5%; transform:rotate(8deg); filter:drop-shadow(2px 7px 8px #2d679026) }
+.night .balloon { visibility:hidden }
+.clouds { transform:translateY(4%) }
+.level { font-size:1rem; letter-spacing:.03em; gap:11px; color:#32574a }
+.level i { display:block; width:5px; height:5px; border-radius:50%; background:#477562 }
+.night .level,.night .map-link { color:#f7ecd5 }
+h1 { font-size:min(6.6vw,6.05rem); line-height:1; letter-spacing:-.043em; font-weight:955; margin:.19em 0 .4em -.04em }
+h1 em { text-shadow:0 3px 0 #ffc46642 }
+h1 em:after { border:0; height:.18em; transform:rotate(-1.6deg); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 20' preserveAspectRatio='none'%3E%3Cpath fill='%23ffac29' d='M1 17C24 7 186 -3 332 3L319 5Q372 4 380 11Q265 7 111 13L145 10Q41 14 1 19'/%3E%3C/svg%3E") center/100% 100% no-repeat }
+.actions { gap:1.4rem; margin-top:1.75rem }
+.actions .button { padding:1.18rem 2rem; background:linear-gradient(#1b775b,#0d5845); box-shadow:inset 0 2px 1px #ffffff38,0 5px #083a2d,0 10px 18px #10493427; transition:transform .2s,box-shadow .2s }
+.actions .button:hover { box-shadow:inset 0 2px 1px #ffffff38,0 7px #083a2d,0 14px 20px #10493427 }
+.actions .button:active { box-shadow:inset 0 2px 1px #ffffff38,0 2px #083a2d }
+.night .actions .button { background:linear-gradient(#abfbdc,#70dbb5) }
+.map-link { display:inline-flex; align-items:center; gap:9px; font-size:1.07rem; font-weight:900; padding:.75rem .4rem; color:#134737 }
+.map-link svg { transition:transform .25s }
+.map-link:hover svg { transform:rotate(-12deg) scale(1.11) }
+.flight { left:35%; top:2.5% }
+@media(prefers-reduced-motion:no-preference) {
+  .balloon { animation:sail 13s ease-in-out infinite alternate }
+  .night .land::after { animation:fireflies 5s ease-in-out infinite alternate }
+  .stop.collected .badge b { animation:pressStamp .36s ease-out }
+}
+@keyframes fireflies { to { opacity:.42; transform:translate(1.3vw,-16px) } }
+@keyframes pressStamp { from { opacity:.2; transform:scale(1.65) rotate(-15deg) } }
+@keyframes sail { to { transform:translate(-12%,-10%) rotate(-3deg) } }
+@media(min-width:1650px) {
+  .mountains { mask-image:radial-gradient(ellipse 980px 900px at calc(50% - 380px) 6%,transparent 30%,black 74%) }
+  .wildflowers { max-height:310px; background-size:100% 100% }
+  .balloon { right:calc(50% - 770px) }
+}
+@media(max-width:1110px) {
+  .buddy { bottom:17% }
+  .lead { font-size:1.1rem; width:44% }
+  .actions { gap:.8rem }
+  .actions .button { font-size:1.03rem; padding:1rem 1.3rem }
+  .map-link { font-size:1rem; gap:6px }
+  .wildflowers { aspect-ratio:5.5 }
+}
+@media(min-width:781px) and (max-width:980px) {
+  .buddy { width:46%; right:0; bottom:21% }
+  .actions .button { padding:.98rem 1rem; gap:.45rem }
+  .map-link { font-size:.94rem }
+  .map-link svg { width:21px }
+  .flight { width:13%; left:34%; top:5% }
+  .actions { gap:.6rem }
+  .mountains { bottom:1% }
+  .hero .wrap { padding-bottom:142px }
+  .lead { font-size:1.04rem }
+}
+@media(max-width:780px) {
+  header.wrap { height:70px }
+  .brand { font-size:1.36rem }
+  .hero .wrap { padding:22px 0 0 }
+  .lead { width:min(100%,26rem); font-size:1rem; line-height:1.45 }
+  .actions { margin-top:1.25rem }
+  .actions .button { font-size:.97rem; padding:1rem 1.23rem; gap:7px }
+  .map-link { font-size:.95rem; padding:.6rem .1rem }
+  .level { font-size:.88rem; gap:9px }
+  h1 { font-size:clamp(2.94rem,13.3vw,4.35rem); margin:.28em auto .48em }
+  .flight { left:1%; top:10%; width:16% }
+  .scene { height:clamp(307px,87vw,424px) }
+  .buddy { width:min(73%,350px); right:8%; bottom:13% }
+  .hero::after { height:29px }
+  .wildflowers { height:clamp(114px,31vw,172px); background-size:136% 100% }
+  .mountains { bottom:0;mask-image:linear-gradient(transparent,black 32%) }
+  .balloon,.night .clouds { width:clamp(32px,9vw,54px); top:2%; right:3.5% }
+  .bubble { font-size:clamp(.71rem,3vw,1.05rem); padding:.75em 2.6em .75em 1em }
+  .bubble svg { width:1.65em; height:1.65em; padding:3px; top:calc(50% - .8em); right:.56em }
+}
+@media(max-width:380px) {
+  header .brand { font-size:1.1rem; gap:6px }
+  .actions { gap:.7rem }
+  .actions .button { font-size:.9rem; padding:.94rem .98rem }
+  .map-link { font-size:.85rem }
+  .map-link svg,.actions .button svg { width:18px }
+  .scene { height:278px }
+}
+/* A folded trail map and a two-sided, four-piece postcard. */
+#app { padding:2.6rem 0 0 }
+.trip-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:2rem }
+.trip-heading h2 { font-size:clamp(2rem,3.05vw,3rem) }
+.trip-heading p { margin-top:.6rem; font-size:1.13rem }
+.progress { display:flex; gap:10px; align-items:center; justify-content:center; flex:none; padding:.78rem 1rem; color:#974326; background:#ffe9cc; border:2px dashed #e6a668; outline:5px solid #ffe9cc; border-radius:13px; font-size:1.03rem; font-weight:900; transform:rotate(2deg); transition:transform .2s }
+.progress:hover { transform:none }
+.progress.earned { background:#d2edc9; outline-color:#d2edc9; color:#135438; border-color:#70a672 }
+.atlas { position:relative; display:grid; grid-template-columns:66% 34%; align-items:center; padding:0 12px 0 0 }
+.trail { position:relative; aspect-ratio:2.98; background:#f2e3bf url(trail.svg) center/100% 100%; border-radius:14px; clip-path:polygon(0 3%,24% 0,48% 3%,72% 0,100% 2%,100% 99%,72% 96%,48% 100%,24% 96%,0 100%) }
+.trail::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,transparent 11%,#73442124 23.8%,#fff9 24%,transparent 34%,#794a2320 47.8%,#fff8 48%,transparent 61%,#704e2924 71.8%,#fff9 72%,transparent 83%,#83481426) }
+.compass { width:8%; position:absolute; top:4%; left:18%; opacity:.73; color:#755c39; transform:rotate(17deg) }
+.route-line { width:100%; height:100%; position:absolute; inset:0 }
+.stop { position:absolute; z-index:1; top:50%; left:13%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; width:24%; background:none; padding:0; color:var(--map-ink); line-height:1.2; text-align:center }
+.stop[data-game=story] { left:35%; top:42% }
+.stop[data-game=pairs] { left:59%; top:62% }
+.stop[data-game=space] { left:84%; top:41% }
+.stop .badge { position:relative; display:block; width:clamp(74px,7vw,107px); height:auto; aspect-ratio:1; background:linear-gradient(160deg,#ffdf81,#ffae3c); border-radius:50%; box-shadow:0 5px #b27945,0 11px 13px #65431147; border:5px solid #fffdf4; transition:transform .22s cubic-bezier(.15,.55,.3,1.3) }
+.stop .badge img { display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; box-shadow:none; border:0; transform:none }
+.stop[data-game=pictures] img { padding:8%; object-fit:contain; transform:rotate(10deg) }
+.stop[data-game=space] .badge { background:radial-gradient(circle,#514794,#191635) }
+.stop[data-game=space] img { object-fit:contain; border-radius:0; width:116%; max-width:none; transform:translateX(-7%) rotate(-12deg) }
+.stop .badge b { position:absolute; top:-7px; left:-9px; display:grid; place-items:center; width:30px; height:30px; border:3px solid #fffdf5; border-radius:50%; background:#195344; color:#fff; font-weight:1000; font-size:1rem }
+.stop .game-name { background:#fffff6; border-radius:10px; padding:6px 12px; font-size:clamp(.9rem,1.25vw,1.125rem); font-weight:900; margin:9px 0 0; box-shadow:0 3px 4px #4f3d2527; white-space:nowrap; letter-spacing:-.02em }
+.stop:is([aria-expanded=true],[aria-pressed=true]) .badge { outline:4px solid #ee843b; outline-offset:2px }
+.stop:is([aria-expanded=true],[aria-pressed=true]) .game-name { background:#115745; color:white }
+.stop:is(:hover,:focus-visible) .badge { transform:translateY(-5px) rotate(5deg) }
+.stop.collected .badge b { background:#268046 }
+#postcard { position:relative; scroll-margin-top:100px; transform:rotate(4deg); margin-left:-3%; z-index:2; color:#214439 }
+.post { position:relative; display:block; width:100%; aspect-ratio:1.58; perspective:1100px; padding:0; background:none }
+.post-inner { display:block; position:absolute; inset:0; transform-style:preserve-3d; transition:transform .65s cubic-bezier(.21,.76,.35,1) }
+.post[aria-pressed=true] .post-inner { transform:rotateY(180deg) }
+.front,.back { position:absolute; inset:0; display:flex; flex-direction:column; padding:3.5%; background:#fffef3; border-radius:5px; box-shadow:0 2px 0 #dcc59a,0 6px 11px #4f362427,0 14px 28px #4f362420; backface-visibility:hidden }
+.picture { position:relative; width:100%; aspect-ratio:2; display:grid; grid-template-columns:1fr 1fr; overflow:hidden }
+.picture img { position:absolute; inset:0; width:100%; height:100% }
+.picture i,.mini-post i { position:relative; display:grid; place-items:center; font-style:normal; font-weight:950; color:#fff9de; font-size:1.08rem; background:#fff1ce80; backdrop-filter:grayscale(1) sepia(.35); border:1px dashed #fffcea; transition:opacity .55s }
+.picture i { background:radial-gradient(circle,#285b4c 15px,#fff9dc 16px 17px,transparent 18px),#ffecc676 }
+.picture i:nth-child(3),.picture i:nth-child(4) { background-color:#ffebc095 }
+.picture i.revealed,.mini-post i.revealed { opacity:0 }
+.caption { flex:1; display:flex; align-items:center; justify-content:space-between; font-size:.83rem; font-weight:800; padding:.32rem .15rem 0 }
+.caption strong { font-family:Georgia,serif; font-size:1.45rem; line-height:1; font-style:italic }
+.back { text-align:left; justify-content:center; padding:6% 33% 6% 6%; transform:rotateY(180deg); font:italic clamp(.9rem,1.35vw,1.28rem)/1.35 Georgia,serif; background:linear-gradient(90deg,transparent 68%,#af8f5c80 68.3%,transparent 68.5%),#fff8db }
+.back::before { content:""; position:absolute; width:19%; aspect-ratio:.86; right:6%; top:10%; background:url(brand.webp) center/cover; border:3px dashed #fff8db; transform:rotate(6deg) }
+.back::after { content:""; position:absolute; inset:58% 5% 10% 73%; background:repeating-linear-gradient(transparent 0 14px,#a79473 14px 15px) }
+.back [lang=sk] { font-size:1.5em; font-weight:bold; margin-bottom:.3em }
+.back strong { font:900 1.05rem Nunito,sans-serif; margin-top:.65em }
+#souvenir { position:absolute; left:50%; bottom:-24px; transform:translateX(-50%) rotate(-4deg); background:#174e40; color:white; padding:10px 18px; border-radius:30px; white-space:nowrap; font-size:.96rem; box-shadow:0 4px 0 #0c362a; font-weight:850 }
+#souvenir:hover { background:#197156 }
+.post.earned .caption { visibility:hidden }
+.post.earned { box-shadow:0 0 32px #ffbc3370 }
+#play { padding-block:clamp(35px,4vw,70px) clamp(56px,6vw,90px) }
+#stage { margin:0 }
+#prize { display:flex; justify-content:center; align-items:center; gap:1.6rem; margin-top:42px; font-weight:900; font-size:1.3rem }
+.mini-post { position:relative; width:120px; aspect-ratio:2; border:4px solid #fffefa; background:url(country_facts_landscape.webp) center/cover; transform:rotate(-5deg); display:grid; grid-template-columns:1fr 1fr; box-shadow:0 3px 8px #2c30262e }
+#onward { padding:.85rem 1.35rem; font-size:1rem }
+.faq-title { position:relative }
+.letter { margin:2.8rem 0 1rem 1rem; position:relative; width:150px; transform:rotate(-8deg) }
+.letter img { display:block; width:100%; height:auto; padding:8px; background:#f5ddac; mask:radial-gradient(circle at center,transparent 3px,black 3.5px) -6px -6px/12px 12px }
+.night .letter span { color:#ffbb74 }
+.letter::before { content:"";position:absolute;inset:5px;background:url(reader.webp) center/contain; border:4px solid #f5ddac; z-index:1 }
+.letter span { position:absolute; right:-108px; bottom:10%; width:118px; height:118px; padding-top:21px; border-radius:50%; text-align:center; transform:rotate(21deg); color:#b15638; border:5px double; letter-spacing:.09em; font-size:.82rem; font-weight:1000; line-height:1.6; z-index:2; opacity:.87 }
+@media(max-width:1110px) {
+  .stop .badge { width:72px }
+  .stop .badge b { font-size:.87rem; width:26px; height:26px }
+  .caption strong { font-size:1.12rem }
+  .caption { font-size:.75rem }
+  .trip-heading p { font-size:1rem }
+}
+@media(min-width:781px) and (max-width:930px) {
+  .progress { font-size:.94rem; padding:.5rem }
+  .stop .badge { width:62px }
+  .stop .game-name { font-size:.8rem; padding:5px 7px }
+  .back { font-size:.8rem }
+  .back strong { font-size:.92rem }
+  .trip-heading { gap:28px }
+}
+@media(max-width:780px) {
+  #app { padding-top:1.65rem }
+  .trip-heading { flex-direction:column; text-align:center; gap:1.1rem; margin-bottom:1.65rem }
+  .trip-heading h2 { font-size:clamp(1.75rem,6.6vw,2.1rem) }
+  .trip-heading p { font-size:.98rem; max-width:32rem }
+  .progress { transform:rotate(-2deg); font-size:.94rem; padding:.38rem .75rem }
+  .atlas { grid-template-columns:1fr; padding:0 }
+  .trail { aspect-ratio:auto; height:205px }
+  .compass { width:10%; top:3%; left:10% }
+  .stop .badge { width:clamp(56px,15vw,80px); border-width:3px }
+  .stop .badge b { width:23px; height:23px; font-size:.76rem; left:-5px; top:-8px; border-width:2px }
+  .stop .game-name { font-size:clamp(.76rem,3.1vw,.94rem); padding:5px 7px; margin-top:8px }
+  .stop[data-game=pictures] { top:64%; left:14% }
+  .stop[data-game=story] { top:35%; left:38% }
+  .stop[data-game=pairs] { top:65%; left:60% }
+  .stop[data-game=space] { top:36%; left:85% }
+  #postcard { width:min(73%,305px); margin:1rem auto 0; transform:rotate(3deg) }
+  .picture i { font-size:1rem }
+  .back { font-size:clamp(.73rem,3.55vw,.98rem) }
+  .back strong { font-size:.85rem; margin-top:.3em }
+  #postcard:has(#souvenir:not([hidden])) { margin-bottom:2.2rem }
+  #souvenir { bottom:-34px }
+  #play { padding-top:3rem }
+  #prize { flex-direction:column; gap:15px; font-size:1.14rem; margin-top:26px }
+  .letter { display:none }
+}
+@media(max-width:365px) {
+  .stop .game-name { font-size:.69rem; padding:4px 5px }
+  .stop .badge { width:50px }
+  .caption { font-size:.68rem }
+  #postcard { width:82% }
+  .balloon { width:29px; right:3% }
+}
+@media(max-width:780px) {
+  .picture i { background-image:radial-gradient(circle,#285b4c 11px,#fff9dc 12px 13px,transparent 14px); font-size:.84rem }
+}
+@media(prefers-reduced-motion:reduce) {
+  .actions .button,.post-inner,.picture i,.mini-post i,.stop .badge,nav a::after,.progress,.map-link svg { transition:none }
+  .stop:is(:hover,:focus-visible) .badge { transform:none }
+}
