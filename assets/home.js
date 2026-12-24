@@ -128,7 +128,10 @@ for (const link of languages) {
 }
 function readLocation() {
   if (location.hash === '#english') setLanguageUrl('en')
-  else switchLanguage(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ru')
+  else {
+    const value = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ru'
+    if (lang !== value || !options.childElementCount) switchLanguage(value)
+  }
 }
 window.addEventListener('hashchange', readLocation)
 readLocation()

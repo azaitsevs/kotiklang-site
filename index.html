@@ -12,34 +12,151 @@
   <meta property="og:title" content="KotikLang · Словацкий с котиком">
   <meta property="og:image" content="https://azaitsevs.github.io/kotiklang-site/assets/country_facts_landscape.webp">
   <link rel="icon" href="privacy/kotiklang.webp">
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/home.css?v=tatry">
   <script>
     if (location.hash === '#english' || new URLSearchParams(location.search).get('lang') === 'en') document.documentElement.lang = 'en'
   </script>
-  <script src="assets/home.js" defer></script>
-  <noscript><style>.interactive, .languages { display:none !important }</style></noscript>
+  <script src="assets/home.js?v=tatry" defer></script>
+  <script src="assets/scene.js" defer></script>
+  <script src="assets/arcade.js" defer></script>
+  <noscript><style>.interactive, .languages, .cartridge svg { display:none !important } .cartridge,.talk {pointer-events:none}</style></noscript>
 </head>
 <body id="top">
+  <div class="sky" aria-hidden="true"></div>
   <header class="wrap">
     <a class="brand" href="#top"><img src="privacy/kotiklang.webp" width="46" height="46" alt="">KotikLang</a>
     <nav>
       <a class="interactive" href="#play"><span class="ru">Мини-игра</span><span class="en">Play a game</span></a>
-      <a href="#app"><span class="ru">О приложении</span><span class="en">About the app</span></a>
+      <a href="#app"><span class="ru">Игры</span><span class="en">More games</span></a>
       <a href="#faq"><span class="ru">Вопросы</span><span class="en">FAQ</span></a>
     </nav>
-    <div class="languages">
+    <div class="tools">
+      <button type="button" class="time interactive" aria-pressed="false" aria-label="Ночной режим"><i></i></button>
+      <div class="languages">
       <a lang="ru" href="./" aria-label="Русский">RU</a>
       <a lang="en" href="?lang=en" aria-label="English">EN</a>
+    </div>
     </div>
     <noscript><a href="#english" lang="en">English</a></noscript>
   </header>
   <main>
     <section class="hero">
-      <div class="scene" aria-hidden="true">
-        <img src="assets/country_facts_landscape.webp" width="840" height="420" fetchpriority="high" alt="">
-        <div class="bubble" lang="sk">Ahoj!</div>
+      <div class="land" aria-hidden="true">
+        <div class="stars"></div>
+        <div class="clouds"></div>
+        <div class="mountains"></div>
+      </div>
+      <div class="scene">
+        <div class="buddy">
+          <div class="spark" aria-hidden="true">✦</div>
+          <div class="spark small" aria-hidden="true">✦</div>
+          <button type="button" class="talk" aria-label="Показать следующую фразу">
+            <svg class="mascot" viewBox="0 0 540 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="fur" x2=".28" y2="1">
+      <stop stop-color="#ffe89a"/><stop offset=".34" stop-color="#ffb63e"/><stop offset=".83" stop-color="#f78122"/><stop offset="1" stop-color="#db551b"/>
+    </linearGradient>
+    <linearGradient id="inner" x2=".5" y2="1">
+      <stop stop-color="#b83d25"/><stop offset=".5" stop-color="#fb8370"/><stop offset="1" stop-color="#ffcb8c"/>
+    </linearGradient>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#fffdf1"/><stop offset=".7" stop-color="#fff0ca"/><stop offset="1" stop-color="#ffcf88"/>
+    </linearGradient>
+    <linearGradient id="scarf" x2=".15" y2="1">
+      <stop stop-color="#65deb0"/><stop offset=".47" stop-color="#129074"/><stop offset="1" stop-color="#104439"/>
+    </linearGradient>
+    <linearGradient id="cover" x2=".5" y2="1">
+      <stop stop-color="#298676"/><stop offset="1" stop-color="#0b433e"/>
+    </linearGradient>
+    <linearGradient id="iris" x2=".1" y2="1">
+      <stop stop-color="#142228"/><stop offset=".52" stop-color="#55401d"/><stop offset="1" stop-color="#f8a627"/>
+    </linearGradient>
+    <g id="ear">
+      <path d="M75 186Q48 107 65 34Q70 12 93 19Q155 40 192 99" fill="url(#fur)" stroke="#ce631f" stroke-width="4"/>
+      <path d="M90 154Q66 93 81 42Q111 46 165 103Z" fill="url(#inner)"/>
+      <path d="M88 156L78 111L99 126L90 96L116 119L113 103L139 123Z" fill="#ffda94"/>
+      <path d="M67 71Q68 17 89 24Q114 32 141 51" fill="none" stroke="#fff4b7" stroke-width="5"/>
+    </g>
+    <g id="tabby" fill="#cf5119">
+      <path d="M76 148Q110 144 135 175Q104 158 65 163Z"/>
+      <path d="M60 179Q91 171 122 199Q84 190 58 202Z"/>
+      <path d="M61 218Q89 206 115 219L59 244Z"/>
+      <path d="M192 77Q226 88 237 128Q206 94 166 94Z"/>
+      <path d="M131 239Q159 247 160 255Q135 258 131 239" opacity=".5"/>
+    </g>
+    <g id="eye">
+      <path d="M-51 -12Q-44 -64 10 -54Q53 -46 53 5Q49 59 -7 57Q-58 52 -51 -12" fill="#fff5cd"/>
+      <ellipse cy="-2" rx="45" ry="50" fill="url(#iris)" stroke="#462512" stroke-width="4"/>
+      <g class="pupil">
+        <ellipse cy="-6" rx="34" ry="40" fill="#231e20"/>
+        <ellipse cx="-15" cy="-25" rx="13" ry="14" fill="#fff"/>
+        <circle cx="11" cy="-9" r="5.5" fill="#fff"/>
+        <path d="M17 25Q32 17 32 6Q33 25 17 25" fill="#ffd175"/>
+      </g>
+      <path d="M-46 -15C-31 -66 25 -63 44 -18" stroke="#462313" stroke-width="8" fill="none"/>
+    </g>
+    <g id="whiskers" fill="none" stroke="#69331e" stroke-width="3">
+      <path d="M136 254Q68 223 5 228M127 266Q59 261 23 276M135 278Q80 286 42 310"/>
+      <path d="M131 144Q153 123 175 132" stroke-width="9"/>
+    </g>
+    <g id="bookSide">
+      <path d="M270 378Q210 325 80 325L106 443Q210 443 270 481" fill="url(#cream)" stroke="#995120" stroke-width="3"/>
+      <path d="M82 337Q211 334 269 385M85 344Q192 343 245 376" fill="none" stroke="#d69449" stroke-width="2"/>
+      <path d="M270 388Q165 338 60 345L85 468Q184 461 270 492" fill="url(#cover)" stroke="#113731" stroke-width="6"/>
+      <path d="M252 393Q155 352 72 355L94 457Q176 451 252 477Z" fill="none" stroke="#ffc85e" stroke-width="2"/>
+      <path d="M114 355L133 444L142 430L158 446L139 357Z" fill="#f8673d"/>
+    </g>
+    <g id="paw">
+      <path d="M122 346C122 291 215 295 214 355C214 389 193 390 184 384Q169 396 153 383Q122 388 122 346" fill="url(#fur)" stroke="#a7491d" stroke-width="3"/>
+      <path d="M125 349Q139 326 166 346Q184 330 210 352Q216 388 184 382Q170 394 153 381Q125 387 125 349" fill="url(#cream)"/>
+      <path d="M153 382Q144 374 148 359M184 384Q177 369 182 359" stroke="#c9783d" stroke-width="3" fill="none"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M375 344Q459 324 477 371L445 364Q489 394 498 427Q414 437 377 373Z" fill="url(#scarf)" stroke="#145f52" stroke-width="4"/>
+    <path d="M446 376L476 431M411 353L434 427" stroke="#ffc76c" stroke-width="7"/>
+    <path d="M105 286Q269 226 433 286C475 337 370 389 270 398Q61 358 105 286" fill="url(#scarf)" stroke="#0c5644" stroke-width="6"/>
+    <path d="M115 315Q257 403 430 316M110 300Q254 382 432 301" stroke="#81cb92" stroke-width="6" fill="none"/>
+    <g class="head">
+      <use href="#ear"/><use href="#ear" transform="translate(540) scale(-1 1)"/>
+      <path d="M270 333C161 333 101 300 65 270L81 269L43 239L67 238L44 212L62 213C57 135 120 77 236 69L214 49Q242 47 268 62L260 36Q283 40 306 68C416 76 481 138 478 213L496 212L473 238L497 239L459 269L475 270C440 300 379 333 270 333Z" fill="url(#fur)" stroke="#d2641f" stroke-width="4"/>
+      <path d="M268 65Q271 90 255 103L270 144Q303 97 288 55Z" fill="#de621b"/>
+      <use href="#tabby"/><use href="#tabby" transform="translate(540) scale(-1 1)"/>
+      <path d="M65 241C134 237 184 279 230 236Q271 200 310 236C356 279 406 237 475 241L453 254L466 262L435 274L444 279Q267 388 96 279L105 274L74 262L87 254Z" fill="url(#cream)"/>
+      <g fill="#f2734c" opacity=".7"><ellipse cx="123" cy="236" rx="29" ry="14"/><ellipse cx="417" cy="236" rx="29" ry="14"/></g>
+      <g class="eyes"><use href="#eye" x="182" y="196"/><use href="#eye" x="358" y="196"/></g>
+      <path class="smile" d="M236 265Q272 255 305 265Q271 344 236 265" fill="#602322"/>
+      <path d="M249 284Q271 271 292 284Q270 310 249 284" fill="#fc7869"/>
+      <path d="M208 252Q213 222 270 235Q322 220 332 252Q311 288 270 259Q229 288 208 252" fill="#fff8e0"/>
+      <path d="M215 260Q241 281 270 256Q298 281 325 260M270 256V243" fill="none" stroke="#703320" stroke-width="4.5"/>
+      <path d="M249 234C249 222 291 222 291 234Q271 266 249 234" fill="#8d352b"/>
+      <path d="M256 232Q266 228 273 231" stroke="#ff9587" stroke-width="5" fill="none"/>
+      <use href="#whiskers"/><use href="#whiskers" transform="translate(540) scale(-1 1)"/>
+    </g>
+    <use href="#bookSide"/><use href="#bookSide" transform="translate(540) scale(-1 1)"/>
+    <path d="M254 388Q269 383 286 388V488Q270 499 254 488Z" fill="#194e46" stroke="#103833" stroke-width="3"/>
+    <path d="M256 400H284M256 411H284M256 470H284M256 479H284" stroke="#d0a455" stroke-width="4"/>
+    <g transform="translate(363 425) rotate(-8)">
+      <path d="M-28-28H28Q33 19 0 33Q-33 19-28-28Z" fill="#ef4746" stroke="#ffedbd" stroke-width="4"/>
+      <path d="M0-21V13M-11-13H11M-16-3H16" fill="none" stroke="#fff" stroke-width="6"/>
+      <path d="M-21 11Q-16 5-10 10Q0-3 10 10Q16 5 21 11Q13 24 0 29Q-13 24-21 11" fill="#4266ad"/>
+    </g>
+    <use href="#paw" transform="translate(-52 0) rotate(5 160 349)"/>
+    <use href="#paw" transform="translate(592 0) scale(-1 1) rotate(5 160 349)"/>
+  </g>
+</svg>
+            <span class="bubble" aria-live="polite">
+              <strong lang="sk">Ahoj!</strong><span id="meaning">Привет!</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-4l2 3M20 3v6h-6M20 14A8 8 0 0 1 6 18l-2-3M4 21v-6h6"/></svg>
+            </span>
+          </button>
+        </div>
       </div>
       <div class="wrap">
+        <svg class="flight" viewBox="0 0 210 110" fill="none" aria-hidden="true">
+          <path d="M2 96C40 94 118 46 79 27C43 10 41 98 109 68Q145 53 161 31" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="5 8"/>
+          <g transform="translate(144 0)"><path d="M0 16L64 2L38 53L24 30L15 41L14 26Z" fill="#fd783b"/><path d="M15 41L14 26L64 2L25 31Z" fill="#b54221"/><path d="M15 41L14 26L64 2L22 28Z" fill="#ffd576"/></g>
+        </svg>
         <div class="level">
           <svg width="29" height="20" viewBox="0 0 42 28" aria-hidden="true">
             <rect width="42" height="28" fill="white"/><path fill="#174891" d="M0 9.33h42v9.34H0z"/><path fill="#da3442" d="M0 18.67h42V28H0z"/>
@@ -59,6 +176,7 @@
     </section>
     <section class="wrap interactive" id="play" aria-labelledby="question">
       <div class="game">
+        <div class="spiral" aria-hidden="true"></div>
         <div class="prompt">
           <div class="kicker"><span class="ru">Мини-игра</span><span class="en">Mini-game</span><span class="steps" aria-hidden="true"><i></i><i></i><i></i></span><span id="counter"></span></div>
           <h2 tabindex="-1" id="question"></h2>
@@ -69,37 +187,53 @@
       </div>
     </section>
     <section id="app" class="wrap">
-      <h2><span class="ru">А что в приложении?</span><span class="en">Inside the app</span></h2>
-      <p class="ru">Добавляй слова из рассказов в свой словарь и возвращайся к ним в играх.</p>
-      <p class="en">Save words from stories to your own dictionary and practise them in games.</p>
+      <h2><span class="ru">Играй дальше</span><span class="en">Keep playing</span></h2>
+      <p class="ru">Попробуй три игры из KotikLang. В приложении можно добавлять слова из историй в свой словарь.</p>
+      <p class="en">Try three games from KotikLang. In the app you can also save words from stories to your dictionary.</p>
       <div class="games">
         <article>
-          <img loading="lazy" src="assets/arcade_cover_interactive_stories.webp" width="640" height="320" alt="">
-          <h3 class="ru">Языковые истории</h3><h3 class="en">Interactive stories</h3>
+          <button type="button" class="cartridge" aria-controls="stage" aria-expanded="false" data-game="story">
+            <img loading="lazy" src="assets/arcade_cover_interactive_stories.webp" width="640" height="320" alt="">
+            <span class="game-name"><span class="ru">Языковые истории</span><span class="en">Interactive stories</span></span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 0 7 2L18 9Q20 10 18 11L7 18Q4 20 4 17Z"/></svg>
+          </button>
           <p class="ru">Читай по-словацки и выбирай, как поступят герои. От твоих решений зависит финал.</p>
           <p class="en">Read in Slovak and decide what the characters do next. Your choices shape the ending.</p>
         </article>
         <article>
-          <img loading="lazy" src="assets/arcade_cover_match_madness.webp" width="640" height="320" alt="">
-          <h3 class="ru">Скоростные пары</h3><h3 class="en">Speed pairs</h3>
-          <p class="ru">Найди перевод для каждого слова. Попробуй на время или отключи таймер и играй в своём темпе.</p>
-          <p class="en">Match each word to its translation. Race the clock or switch off the timer and play at your own pace.</p>
+          <button type="button" class="cartridge" aria-controls="stage" aria-expanded="false" data-game="pairs">
+            <img loading="lazy" src="assets/arcade_cover_match_madness.webp" width="640" height="320" alt="">
+            <span class="game-name"><span class="ru">Скоростные пары</span><span class="en">Speed pairs</span></span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 0 7 2L18 9Q20 10 18 11L7 18Q4 20 4 17Z"/></svg>
+          </button>
+          <p class="ru">Собери три пары с первой попытки. В приложении можно усложнить задачу и включить таймер.</p>
+          <p class="en">Match all three words to their translations on your first try. In the app you can also race the clock.</p>
         </article>
         <article>
-          <img loading="lazy" src="assets/arcade_cover_word_war.webp" width="640" height="320" alt="">
-          <h3>Word War</h3>
-          <p class="ru">Найди тарелку с верным переводом, прицелься и стреляй. Сколько волн ты выдержишь с тремя жизнями?</p>
-          <p class="en">Aim at the saucer carrying the right translation and fire. How many waves can you survive with three lives?</p>
+          <button type="button" class="cartridge" aria-controls="stage" aria-expanded="false" data-game="space">
+            <img loading="lazy" src="assets/arcade_cover_word_war.webp" width="640" height="320" alt="">
+            <span class="game-name"><span>Word War</span></span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3Q4 0 7 2L18 9Q20 10 18 11L7 18Q4 20 4 17Z"/></svg>
+          </button>
+          <p class="ru">Нажми на тарелку с верным переводом, чтобы выстрелить. У тебя три жизни на три волны.</p>
+          <p class="en">Tap the saucer carrying the right translation to fire. You have three lives to clear three waves.</p>
         </article>
       </div>
+      <section id="stage" tabindex="-1" hidden>
+        <div class="bar">
+          <h3 id="mode"></h3>
+          <button type="button" id="close-game"><span class="ru">Закрыть</span><span class="en">Close</span> ×</button>
+        </div>
+        <div id="board"></div>
+      </section>
     </section>
     <section class="wrap" id="faq">
       <h2><span class="ru">Частые вопросы</span><span class="en">Common questions</span></h2>
       <div>
         <details>
           <summary><span class="ru">Где можно играть?</span><span class="en">Where can I play?</span></summary>
-          <p class="ru">На этой странице можно попробовать три слова прямо в браузере. Полная игра рассчитана на смартфоны с Android 8 и новее.</p>
-          <p class="en">Try three words right here in your browser. The full game runs on phones with Android 8 or later.</p>
+          <p class="ru">На этой странице есть четыре короткие игры для браузера. Полная игра рассчитана на смартфоны с Android 8 и новее.</p>
+          <p class="en">Try four short games right here in your browser. The full game runs on phones with Android 8 or later.</p>
         </details>
         <details>
           <summary><span class="ru">Нужны интернет и регистрация?</span><span class="en">Do I need internet access or an account?</span></summary>
