@@ -32,6 +32,10 @@ h2 { font-size: 1.45rem }
 .meta { margin: 2.2rem 0 .8rem; color: #854b23; font-weight: 650 }
 .lead { font-size: 1.15rem }
 nav { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; margin: 1.5rem 0 }
+.language-nav { gap: .45rem; margin: 0 }
+.language-nav a { border: 1px solid transparent; padding: .55rem .75rem; white-space: nowrap }
+.language-nav a[aria-current="page"] { border-color: var(--pine); text-decoration: none }
+html[dir="rtl"] :is(h1, h2) { letter-spacing: normal }
 section { padding: 1.6rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem }
 #family { background: var(--tint); border-radius: 1.35rem; padding: 1.25rem; margin-bottom: 1.5rem; border: 0 }
 p { margin: .75rem 0 }
